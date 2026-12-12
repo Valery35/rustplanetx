@@ -135,3 +135,14 @@ in RustGIS, `-SkipCatalog` leaves the registry alone, `-DryRun` only checks and 
 ## License
 
 Apache 2.0, © 2026 Inform++ LLC.
+
+## Panoramas
+
+Right-click a point on Earth and choose **Panoramas**. The Google and
+Yandex links open in your browser without a key. For **Interactive viewer…**,
+select a provider, enter your own Maps JavaScript API key and choose a search
+radius. Click **Open**. Requests may incur charges. The selected provider
+receives the point and its key. Use **Forget key** or close the viewer to
+clear it. Restrictions on allowed websites may prevent desktop use.
+
+The desktop viewer requires WebView2 (Windows), WKWebView (macOS) or Python 3 with PyGObject, GTK 3 and WebKit2 4.1 (Linux).
