@@ -1,5 +1,7 @@
 # RustPlanetX
 
+[Руководство](doc/manual.ru.md) · [User guide](doc/manual.en.md)
+
 RustPlanetX links [RustGIS](https://github.com/opengeos/RustGIS) with the
 [PlanetX Lite](https://github.com/Valery35/planetx-lite) 3D globe, as the PlanetX plugin links
 QGIS with its globe.
