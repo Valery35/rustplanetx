@@ -1,5 +1,7 @@
 # RustPlanetX
 
+RustGIS 0.11 · «Показ метеостанций». Выберите точечный слой и режим. Группы показывают количество точек, разнесение разделяет совпадающие значки. «Исходные точки» отключает агрегацию. Команда заменяет текущий режим агрегации слоя на карте RustGIS и сохраняет координаты объектов.
+
 RustPlanetX links [RustGIS](https://github.com/opengeos/RustGIS) with the
 [PlanetX Lite](https://github.com/Valery35/planetx-lite) 3D globe, as the PlanetX plugin links
 QGIS with its globe.
