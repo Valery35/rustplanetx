@@ -105,6 +105,11 @@ jobs:
               strip -o ../out/rustplanetx target/size/rustplanetx
               ;;
             macos)
+              # Both architectures must fit in the registry preview (25 MiB).
+              # Keep the overrides for rendering and terrain in Cargo.toml.
+              export CARGO_PROFILE_SIZE_OPT_LEVEL=z
+              export CARGO_PROFILE_SIZE_CODEGEN_UNITS=1
+              export CARGO_PROFILE_SIZE_PANIC=abort
               # Универсальная программа: одна строка run на macOS у RustGIS
               # для Apple Silicon и Intel. Подпись ad hoc - без неё macOS
               # не запускает программу Apple Silicon.
@@ -115,6 +120,8 @@ jobs:
               lipo -create -output ../out/rustplanetx \
                 target/aarch64-apple-darwin/size/rustplanetx target/x86_64-apple-darwin/size/rustplanetx
               codesign --force --sign - ../out/rustplanetx
+              lipo ../out/rustplanetx -verify_arch arm64 x86_64
+              codesign --verify --strict ../out/rustplanetx
               lipo -info ../out/rustplanetx
               ;;
           esac
@@ -221,6 +228,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: package
@@ -241,6 +249,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           notes="Built from PlanetX Lite https://github.com/Valery35/planetx-lite/tree/${LITE_REF} by ${RUN_URL} (cargo build --profile size --locked -p planetx-rustgis) for Windows x86_64, Linux x86_64 and macOS (Apple Silicon and Intel). rustplanetx-<version>.rgplugin holds the three programs; rustplanetx-<version>-<platform>.rgplugin holds the program of one platform."
+          notes="$(cat release-${RELEASE_TAG#v}.md 2>/dev/null || true)"$'\n\n'"$notes"
           gh release create "$RELEASE_TAG" dist/*.rgplugin dist/*.json windows/*.pdb --verify-tag --title "$RELEASE_TAG" --notes "$notes" --generate-notes
 
   # Выпуск создан ключом GITHUB_TOKEN, событие release другие сценарии не
